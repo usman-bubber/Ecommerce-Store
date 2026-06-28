@@ -13,6 +13,30 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- Custom Script  -->
+ <!-- Current date and time in footer -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentYear = new Date().getFullYear();
+        document.getElementById('currentYear').textContent = currentYear;
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                weekday: 'long'
+            };
+            const dateTimeString = now.toLocaleDateString('en-US', options);
+            document.getElementById('currentDateTime').textContent = dateTimeString;
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    });
+</script>
 <script>
     document.querySelectorAll('.btn-decrease').forEach(button => {
         button.addEventListener('click', () => {

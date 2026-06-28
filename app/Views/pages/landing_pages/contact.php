@@ -11,7 +11,8 @@
                     </div>
                     <h5>Visit Us</h5>
                     <p>
-                        <strong>Address:</strong> Al Karama, Bur Dubai, Near ADCB Metro, Dubai, UAE
+                        <strong>Address:</strong> G-09 Islamabad, Pakistan <br>
+                        <strong>Landmark:</strong> Near Centaurus Mall
                     </p>
                 </div>
             </div>
@@ -22,8 +23,8 @@
                     </div>
                     <h5>Call Us</h5>
                     <p>
-                        <strong>Mobile:</strong> +971 543330496 <br>
-                        <strong>WhatsApp:</strong> +971 543330496
+                        <strong>Mobile:</strong> +92 331-7344949 <br>
+                        <strong>WhatsApp:</strong> +92 331-7344949
                     </p>
                 </div>
             </div>
@@ -35,7 +36,7 @@
                     <h5>Email</h5>
                     <p>
                         Start planning your adventure! <br>
-                        <strong>Email:</strong> info@horaitourism.com
+                        <strong>Email:</strong> khanusman8685@gmail.com
                     </p>
                 </div>
             </div>

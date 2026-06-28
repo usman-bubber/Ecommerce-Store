@@ -152,11 +152,11 @@
                                    <a class="dropdown-item" href="pages-faqs.html">
                                         <i class="bx bx-help-circle text-muted fs-18 align-middle me-1"></i><span class="align-middle">Help</span>
                                    </a>
-                                   <a class="dropdown-item" href="auth-lock-screen.html">
-                                        <i class="bx bx-lock text-muted fs-18 align-middle me-1"></i><span class="align-middle">Lock screen</span>
+                                   <a class="dropdown-item" href="<?= base_url('/') ?>">
+                                        <i class="bx bx-lock text-muted fs-18 align-middle me-1"></i><span class="align-middle">Landing Page</span>
                                    </a>
                                    <div class="dropdown-divider my-1"></div>
-                                   <a class="dropdown-item text-danger" href="auth-signin.html">
+                                   <a class="dropdown-item text-danger" href="<?= base_url('admin/logout') ?>">
                                         <i class="bx bx-log-out fs-18 align-middle me-1"></i><span class="align-middle">Logout</span>
                                    </a>
                               </div>
@@ -268,13 +268,13 @@
      <div class="main-nav">
           <!-- Logo -->
           <div class="logo-box">
-               <a href="index.html" class="logo-dark">
-                    <img src="<?= base_url('assets/img/footer-logo.png') ?>" class="logo-sm" alt="logo sm">
-                    <img src="<?= base_url('assets/img/footer-logo.png') ?>" class="logo-lg" alt="logo dark">
+               <a href="<?= base_url('admin/dashboard') ?>" class="logo-dark">
+                    <img src="<?= base_url('assets/images/logo-light.png') ?>" class="logo-sm" alt="logo sm">
+                    <img src="<?= base_url('assets/images/logo-light.png') ?>" class="logo-lg" alt="logo dark">
                </a>
-               <a href="index.html" class="logo-light">
-                    <img src="<?= base_url('assets/img/footer-logo.png') ?>" class="logo-sm" alt="logo sm">
-                    <img src="<?= base_url('assets/img/footer-logo.png') ?>" class="logo-lg" alt="logo light">
+               <a href="<?= base_url('admin/dashboard') ?>" class="logo-light">
+                    <img src="<?= base_url('assets/images/logo-light.png') ?>" class="logo-sm" alt="logo sm">
+                    <img src="<?= base_url('assets/images/logo-light.png') ?>" class="logo-lg" alt="logo light">
                </a>
           </div>
           <!-- Menu Toggle Button (sm-hover) -->

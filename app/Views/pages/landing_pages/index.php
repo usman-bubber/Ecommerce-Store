@@ -4,15 +4,42 @@
 <section class="hero-section">
     <div class="container-fluid">
         <div class="row align-items-center">
-            <div class="col-md-8">
-                <h2 class="">Fresh Smoothie & Summer Collection</h2>
-                <p>Best Selling Summer Juice with Natural Extracts</p>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus
-                    tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus
-                    tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam.
-                </p>
-                <a href="#" class="add-to-cart">Shop Now</a>
-            </div>
+<div class="col-md-8 text-center mx-auto">
+
+    <span class="badge bg-dark mb-2 px-3 py-2">
+        New Season Drop
+    </span>
+
+    <h2 class="fw-bold display-6 mb-3">
+        Refresh Your Style with Our Summer Collection
+    </h2>
+
+    <p class="text-muted fs-5 mb-2">
+        Premium Picks • Fresh Drops • Limited Stock
+    </p>
+
+    <p class="text-secondary mb-4">
+        Step into a world where comfort meets confidence. Our summer collection is carefully curated
+        for those who value effortless style and everyday elegance. Each piece is designed with breathable
+        fabrics, modern cuts, and timeless aesthetics that keep you cool while elevating your presence.
+        <br><br>
+        Whether you're heading out for a casual day, a special gathering, or just upgrading your daily wardrobe,
+        our collection brings you versatile fashion that adapts to your lifestyle. Stock is limited, and each drop
+        is crafted to keep your look fresh, unique, and ahead of the trend curve.
+    </p>
+
+    <!-- Centered Buttons -->
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="<?= base_url('shop') ?>" class="btn btn-dark px-4 py-2">
+            Shop Collection
+        </a>
+
+        <a href="<?= base_url('shop') ?>" class="btn btn-outline-dark px-4 py-2">
+            Explore New Arrivals
+        </a>
+    </div>
+
+</div>
             <div class="col-md-4">
                 <img src="<?= base_url('assets/images/hero.PNG') ?>" alt="Smoothie Bottle" class="img-fluid">
             </div>
@@ -130,7 +157,7 @@
             </div>
 
             <!-- Shop Now Button -->
-            <a href="#" class="add-to-cart">Shop Now</a>
+            <a href="<?= base_url('shop') ?>" class="add-to-cart">Shop Now</a>
         </div>
         <!-- Illustration -->
         <div class="col-md-6 text-center">

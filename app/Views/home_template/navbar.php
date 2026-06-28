@@ -23,8 +23,12 @@
 
         <!-- Right-side Cart and Login -->
         <div class="d-flex align-items-center">
-            <!-- Login Button -->
-            <a href="<?= base_url('login') ?>" class="add-to-cart px-5">Login</a>
+            <?php if (session()->get('isUserLoggedIn')) : ?>
+                <a href="<?= base_url('admin/dashboard') ?>" class="add-to-cart px-5">Admin Panel</a>
+            <?php else : ?>
+                <!-- Login Button -->
+                <a href="<?= base_url('login') ?>" class="add-to-cart px-5">Login</a>
+            <?php endif; ?>
             <!-- Cart Icon -->
             <a class="nav-link position-relative me-3" href="<?= base_url('checkin') ?>">
                 <i class="bi bi-cart fs-3"></i>

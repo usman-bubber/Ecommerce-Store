@@ -53,19 +53,23 @@
             <div class="product-image text-center">
                 <img id="main-product-image"
                     src="<?= base_url('uploads/products/cover_images/' . esc($product['cover_image'])) ?>"
-                    class="img-fluid  bg-white"
-                    alt="<?= esc($product['title']) ?>">
+                    class="img-fluid  bg-white" alt="<?= esc($product['title']) ?>">
             </div>
             <div class="mt-4 d-flex justify-content-center gap-3">
                 <?php foreach ($productImages as $image): ?>
                     <img src="<?= base_url('uploads/products/images/' . esc($image['path'])) ?>"
-                        class="img-thumbnail thumbnail-image"
-                        alt="<?= esc($product['title']) ?>"
+                        class="img-thumbnail thumbnail-image" alt="<?= esc($product['title']) ?>"
                         onclick="changeMainImage('<?= base_url('uploads/products/images/' . esc($image['path'])) ?>')">
                 <?php endforeach; ?>
             </div>
             <div class="d-flex justify-content-center gap-3 mt-5">
                 <button type="button" class="add-to-cart" data-product-id="<?= $product['id'] ?>">Add to cart</button>
+                <?php if ($product['category_id'] == 2): ?>
+                <button type="button" class="btn btn-primary try-btn" data-bs-toggle="modal" data-bs-target="#tryModal"
+                    data-product-id="<?= $product['id'] ?>">
+                    Try This Outfit 👕
+                </button>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -158,7 +162,8 @@
                 <h6 class="me-3 fw-bold">Quantity:</h6>
                 <div class="input-group" style="width: 120px;">
                     <button class="btn btn-outline-secondary btn-decrease" type="button">-</button>
-                    <input type="text" class="form-control text-center quantity-input" value="1" min="1" inputmode="numeric">
+                    <input type="text" class="form-control text-center quantity-input" value="1" min="1"
+                        inputmode="numeric">
                     <button class="btn btn-outline-secondary btn-increase" type="button">+</button>
                 </div>
             </div>
@@ -170,7 +175,8 @@
                     <?= word_limiter(esc($product['description'] ?? 'No description available.'), 70) ?>
                     <?php if (!empty($product['description']) && str_word_count($product['description']) > 70): ?>
                         <span>...</span>
-                        <button class="btn btn-sm btn-link p-0 read-more-btn" data-product-id="<?= $product['id'] ?>">Read More</button>
+                        <button class="btn btn-sm btn-link p-0 read-more-btn" data-product-id="<?= $product['id'] ?>">Read
+                            More</button>
                     <?php endif; ?>
                 </p>
                 <p id="full-description-<?= $product['id'] ?>" class="full-description d-none">
@@ -280,7 +286,7 @@
                     <div class="reviews-section">
                         <!-- Review Card 1 -->
                         <div class="review-card d-flex mb-3">
-                            <img src="https://via.placeholder.com/50" alt="User 1">
+                            <i class="bi bi-person-circle fs-1"></i>
                             <div class="ms-3">
                                 <h6>Henny K. Mark</h6>
                                 <p class="mb-1"><i class="bi bi-star-fill text-warning"></i> <i
@@ -298,7 +304,7 @@
                         </div>
                         <!-- Review Card 2 -->
                         <div class="review-card d-flex">
-                            <img src="https://via.placeholder.com/50" alt="User 2">
+                            <i class="bi bi-person-circle fs-1"></i>
                             <div class="ms-3">
                                 <h6>Jorge Herry</h6>
                                 <p class="mb-1"><i class="bi bi-star-fill text-warning"></i> <i
@@ -340,10 +346,8 @@
                                 <div class="card shadow-sm border rounded h-100 d-flex flex-column">
                                     <!-- Product Image -->
                                     <div class="position-relative">
-                                        <img
-                                            src="<?= base_url('uploads/products/cover_images/' . esc($product['cover_image'])) ?>"
-                                            class="card-img-top rounded-top p-2"
-                                            style="height: 200px; object-fit: cover;">
+                                        <img src="<?= base_url('uploads/products/cover_images/' . esc($product['cover_image'])) ?>"
+                                            class="card-img-top rounded-top p-2" style="height: 200px; object-fit: cover;">
                                     </div>
 
                                     <!-- Card Body -->
@@ -355,7 +359,8 @@
                                                 <span>104 Reviews</span>
                                             </p>
                                             <?php if (!empty($product['discount']) && $product['discount'] > 0): ?>
-                                                <p class="text-muted text-decoration-line-through mb-0">PKR <?= number_format($product['price'], 2) ?></p>
+                                                <p class="text-muted text-decoration-line-through mb-0">PKR
+                                                    <?= number_format($product['price'], 2) ?></p>
                                             <?php endif; ?>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-center">
@@ -378,16 +383,403 @@
             </div>
         </div>
     </div>
+
+    <!-- Virtual Try-On Modal (Landscape Layout) -->
+    <div class="modal fade" id="tryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius:16px; border:none; overflow:hidden;">
+
+                <!-- Header -->
+                <div class="modal-header" style="border-bottom:0.5px solid #eee; padding:18px 24px 14px;">
+                    <div>
+                        <span style="display:inline-flex;align-items:center;gap:5px;background:#E6F1FB;color:#0C447C;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:7px;">
+                            ✨ AI Powered
+                        </span>
+                        <h5 style="margin:0;font-size:17px;font-weight:600;">Virtual Try-On</h5>
+                        <p style="margin:2px 0 0;font-size:12px;color:#888;">Upload your photo — see the outfit on you instantly</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Two-column Body -->
+                <div class="modal-body" style="padding:0;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; min-height:300px;">
+
+                        <!-- LEFT: Upload -->
+                        <div style="padding:20px 22px; border-right:0.5px solid #eee;">
+                            <p style="font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 10px;">
+                                📤 Your Photo
+                            </p>
+
+                            <!-- Upload zone -->
+                            <div id="uploadZone"
+                                onclick="document.getElementById('userImage').click()"
+                                style="border:1.5px dashed #b0c4de;border-radius:12px;padding:28px 12px;text-align:center;cursor:pointer;background:#f8faff;transition:border-color 0.2s;"
+                                onmouseenter="this.style.borderColor='#185FA5'"
+                                onmouseleave="this.style.borderColor='#b0c4de'">
+                                <div style="width:42px;height:42px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px;">
+                                    ☁️
+                                </div>
+                                <div style="font-size:13px;font-weight:600;color:#333;margin-bottom:3px;">Drop photo here</div>
+                                <div style="font-size:11px;color:#888;">or <span style="color:#185FA5;font-weight:500;">browse files</span></div>
+                                <div style="font-size:10px;color:#aaa;margin-top:6px;">JPG, PNG up to 10MB</div>
+                                <input type="file" id="userImage" accept="image/*" style="display:none;" onchange="handleTryOnFile(this)">
+                            </div>
+
+                            <!-- File info row (hidden by default) -->
+                            <div id="fileInfo" style="display:none;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#f8f8f8;border:0.5px solid #eee;margin-top:10px;">
+                                <span style="font-size:18px;">🖼️</span>
+                                <div style="flex:1;min-width:0;">
+                                    <div id="fileName" style="font-size:12px;font-weight:600;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">photo.jpg</div>
+                                    <div id="fileSize" style="font-size:10px;color:#888;">2.4 MB</div>
+                                </div>
+                                <span style="background:#EAF3DE;color:#27500A;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;white-space:nowrap;">
+                                    ✓ Ready
+                                </span>
+                            </div>
+
+                            <!-- Tips -->
+                            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px;">
+                                <div style="background:#f8f8f8;border:0.5px solid #eee;border-radius:8px;padding:8px 5px;text-align:center;">
+                                    <div style="font-size:16px;margin-bottom:3px;">🧍</div>
+                                    <div style="font-size:10px;color:#777;line-height:1.3;">Full body visible</div>
+                                </div>
+                                <div style="background:#f8f8f8;border:0.5px solid #eee;border-radius:8px;padding:8px 5px;text-align:center;">
+                                    <div style="font-size:16px;margin-bottom:3px;">☀️</div>
+                                    <div style="font-size:10px;color:#777;line-height:1.3;">Good lighting</div>
+                                </div>
+                                <div style="background:#f8f8f8;border:0.5px solid #eee;border-radius:8px;padding:8px 5px;text-align:center;">
+                                    <div style="font-size:16px;margin-bottom:3px;">🎯</div>
+                                    <div style="font-size:10px;color:#777;line-height:1.3;">Clear background</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Preview -->
+                        <div style="padding:20px 22px;display:flex;flex-direction:column;">
+                            <p style="font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 10px;">
+                                👁️ Preview
+                            </p>
+
+                            <!-- Preview box -->
+                            <div id="previewBox"
+                                style="flex:1;border-radius:12px;background:#f8f8f8;border:0.5px solid #eee;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;position:relative;overflow:hidden;">
+                                <!-- Empty state -->
+                                <div id="emptyState" style="text-align:center;padding:20px;">
+                                    <div style="font-size:32px;margin-bottom:8px;opacity:0.35;">🖼️</div>
+                                    <div style="font-size:12px;color:#aaa;">Your photo will appear here</div>
+                                </div>
+                                <!-- Preview image -->
+                                <img id="previewImg" src="" alt="Try-on preview"
+                                    style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+                                <!-- Reset button -->
+                                <button id="resetBtn" onclick="resetTryOnUpload()"
+                                    style="display:none;position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,0.5);border:none;color:#fff;cursor:pointer;font-size:13px;align-items:center;justify-content:center;">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="modal-footer" style="border-top:0.5px solid #eee; padding:14px 24px; gap:10px;">
+                    <input type="hidden" id="currentClothImageUrl" value="">
+                    <button class="btn" data-bs-dismiss="modal"
+                        style="border:0.5px solid #ddd;background:transparent;color:#777;padding:9px 20px;border-radius:10px;font-size:13px;">
+                        Cancel
+                    </button>
+                    <button class="btn flex-fill" id="tryBtn" disabled
+                        style="background:#185FA5;color:#fff;border:none;padding:10px;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0.5;">
+                        🪄 Generate Try-On
+                    </button>
+                </div>
+
+                <!-- Result area -->
+                <div id="result" style="padding:0 24px 20px;"></div>
+
+            </div>
+        </div>
+    </div>
 </div>
+
 <?= $this->endSection() ?>
 <?= $this->section('extraScript') ?>
-<!-- Script for Image perview changer  -->
+
 <script>
-    // Function to change the main product image
-    function changeMainImage(imagePath) {
-        document.getElementById('main-product-image').src = imagePath;
+    let tryOnProductId = null;
+
+    /* 1. When modal opens → capture product id */
+    $('#tryModal').on('show.bs.modal', function(event) {
+        let button = $(event.relatedTarget);
+        tryOnProductId = button.data('product-id');
+        // Reset modal on open
+        $("#result").html('');
+        $("#userImage").val('');
+    });
+
+    /* 2. When user clicks Generate Try-On → send AJAX */
+    $("#tryBtn").on("click", function() {
+        let fileInput = $("#userImage")[0];
+
+        if (!fileInput.files.length) {
+            alert("Please select an image");
+            return;
+        }
+        if (!tryOnProductId) {
+            alert("Product ID missing");
+            return;
+        }
+
+        let formData = new FormData();
+        formData.append("user_image", fileInput.files[0]);
+        formData.append("product_id", tryOnProductId);
+        // ← ADD THIS LINE — sends whichever image is currently on top
+        formData.append("cloth_image_url", document.getElementById('currentClothImageUrl').value);
+
+        // ── Show loader, hide button ──
+        $("#tryBtn").hide();
+        $("#result").html(`
+        <div id="tryon-loader" style="text-align:center; padding: 30px 10px;">
+
+            <!-- Animated spinner -->
+            <div style="
+                width: 60px;
+                height: 60px;
+                border: 5px solid #f0f0f0;
+                border-top: 5px solid #0d6efd;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+                margin: 0 auto 20px auto;
+            "></div>
+
+            <!-- Animated text -->
+            <h6 id="loader-text" style="color:#0d6efd; font-weight:600; margin-bottom:6px;">
+                Analyzing your photo...
+            </h6>
+            <p style="color:#888; font-size:13px; margin:0;">
+                AI is fitting the outfit on you ✨
+            </p>
+
+            <!-- Progress bar -->
+            <div style="
+                background:#f0f0f0;
+                border-radius:10px;
+                height:6px;
+                margin-top:20px;
+                overflow:hidden;
+            ">
+                <div id="progress-bar" style="
+                    height:100%;
+                    width:0%;
+                    background: linear-gradient(90deg, #0d6efd, #6610f2);
+                    border-radius:10px;
+                    transition: width 0.4s ease;
+                "></div>
+            </div>
+            <p id="progress-label" style="color:#aaa; font-size:11px; margin-top:6px;">0%</p>
+        </div>
+
+        <!-- Spinner CSS -->
+        <style>
+            @keyframes spin {
+                0%  { transform: rotate(0deg);   }
+                100%{ transform: rotate(360deg); }
+            }
+        </style>
+    `);
+
+        // ── Animate progress bar with step messages ──
+        const steps = [{
+                pct: 15,
+                msg: "Analyzing your photo..."
+            },
+            {
+                pct: 35,
+                msg: "Detecting body shape..."
+            },
+            {
+                pct: 55,
+                msg: "Processing outfit..."
+            },
+            {
+                pct: 75,
+                msg: "Fitting clothes on you..."
+            },
+            {
+                pct: 90,
+                msg: "Almost ready..."
+            },
+        ];
+
+        let stepIndex = 0;
+        const progressInterval = setInterval(function() {
+            if (stepIndex < steps.length) {
+                let step = steps[stepIndex];
+                $("#progress-bar").css("width", step.pct + "%");
+                $("#progress-label").text(step.pct + "%");
+                $("#loader-text").text(step.msg);
+                stepIndex++;
+            }
+        }, 800);
+
+        $.ajax({
+            url: "http://localhost/e-commerce/public/tryon",
+            // for online 
+            // url: "<?= base_url('tryon') ?>",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+
+            success: function(res) {
+                clearInterval(progressInterval);
+
+                if (res.error) {
+                    // ── Show error ──
+                    $("#tryBtn").show();
+                    $("#result").html(`
+                    <div style="
+                        background:#fff3f3;
+                        border:1px solid #ffcccc;
+                        border-radius:10px;
+                        padding:15px;
+                        text-align:center;
+                        color:#cc0000;
+                        margin-top:10px;
+                    ">
+                        ⚠️ <strong>Error:</strong> ${res.error}
+                    </div>
+                `);
+                    return;
+                }
+
+                // ── Complete progress then show result ──
+                $("#progress-bar").css("width", "100%");
+                $("#progress-label").text("100%");
+                $("#loader-text").text("Done! Here's your look 🎉");
+
+                setTimeout(function() {
+                    $("#result").html(`
+                    <div style="text-align:center; margin-top:10px;">
+                        <p style="color:green; font-weight:600; margin-bottom:10px;">
+                            ✅ Try-On Complete!
+                        </p>
+                        <img src="${res.output}"
+                             style="width:100%; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.15);"
+                             alt="Try-On Result">
+                        <div style="margin-top:12px;">
+                            <a href="${res.output}" download="my-tryon.jpg"
+                               class="btn btn-outline-primary btn-sm">
+                               ⬇️ Download Result
+                            </a>
+                            <button class="btn btn-outline-secondary btn-sm ms-2"
+                                    onclick="retryTryOn()">
+                               🔄 Try Another Photo
+                            </button>
+                        </div>
+                    </div>
+                `);
+                }, 600);
+            },
+
+            error: function(xhr) {
+                clearInterval(progressInterval);
+                $("#tryBtn").show();
+                $("#result").html(`
+                <div style="
+                    background:#fff3f3;
+                    border:1px solid #ffcccc;
+                    border-radius:10px;
+                    padding:15px;
+                    text-align:center;
+                    color:#cc0000;
+                    margin-top:10px;
+                ">
+                    ⚠️ Connection error. Make sure Python server is running.
+                </div>
+            `);
+            }
+        });
+    });
+
+    /* 3. Retry function — reset modal */
+    function retryTryOn() {
+        $("#userImage").val('');
+        $("#result").html('');
+        $("#tryBtn").show();
+    }
+
+
+    function handleTryOnFile(input) {
+        if (!input.files.length) return;
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            // Show preview image
+            document.getElementById('previewImg').src = e.target.result;
+            document.getElementById('previewImg').style.display = 'block';
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('resetBtn').style.display = 'flex';
+
+            // Show file info
+            document.getElementById('fileInfo').style.display = 'flex';
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = (file.size / 1048576).toFixed(1) + ' MB';
+
+            // Enable generate button
+            const btn = document.getElementById('tryBtn');
+            btn.disabled = false;
+            btn.style.opacity = '1';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function resetTryOnUpload() {
+        document.getElementById('userImage').value = '';
+
+        // Reset preview
+        document.getElementById('previewImg').src = '';
+        document.getElementById('previewImg').style.display = 'none';
+        document.getElementById('emptyState').style.display = 'block';
+        document.getElementById('resetBtn').style.display = 'none';
+
+        // Hide file info
+        document.getElementById('fileInfo').style.display = 'none';
+
+        // Disable generate button
+        const btn = document.getElementById('tryBtn');
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
     }
 </script>
+
+<!-- Script for Image perview changer  -->
+<script>
+    // Tracks whichever image is currently showing on top
+    var currentClothImage = "<?= base_url('uploads/products/cover_images/' . esc($product['cover_image'])) ?>";
+
+    // When user clicks a thumbnail → update main image AND track it
+    function changeMainImage(imagePath) {
+        document.getElementById('main-product-image').src = imagePath;
+        currentClothImage = imagePath;
+    }
+
+    // When modal opens → capture product_id AND set the cloth image URL
+    $('#tryModal').on('show.bs.modal', function(event) {
+        let button = $(event.relatedTarget);
+        tryOnProductId = button.data('product-id');
+
+        // ← THIS IS THE KEY FIX: put current cloth image into hidden input
+        document.getElementById('currentClothImageUrl').value = currentClothImage;
+
+        // Reset modal state
+        $("#result").html('');
+        resetTryOnUpload();
+    });
+</script>
+
 <!-- Script for Read More button in Description -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -413,6 +805,7 @@
         });
     });
 </script>
+
 <!-- Script for ad-to-cart checkin  -->
 <script>
     $(document).ready(function() {
@@ -454,6 +847,7 @@
         });
     });
 </script>
+
 <!-- select color size and quantity script  -->
 <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -468,7 +862,8 @@
 
             // Allow up to `quantity` colors to be selected
             const colorLimit = Math.min(quantity, colorOptions.length);
-            const selectedColors = Array.from(colorOptions).filter(option => option.querySelector('input[type="checkbox"]').checked).length;
+            const selectedColors = Array.from(colorOptions).filter(option => option.querySelector(
+                'input[type="checkbox"]').checked).length;
 
             // Enable/Disable color selections based on quantity
             colorOptions.forEach(option => {
@@ -482,7 +877,8 @@
 
             // Allow up to `quantity` sizes to be selected
             const sizeLimit = Math.min(quantity, sizeOptions.length);
-            const selectedSizes = Array.from(sizeOptions).filter(option => option.querySelector('input[type="checkbox"]').checked).length;
+            const selectedSizes = Array.from(sizeOptions).filter(option => option.querySelector(
+                'input[type="checkbox"]').checked).length;
 
             // Enable/Disable size selections based on quantity
             sizeOptions.forEach(option => {

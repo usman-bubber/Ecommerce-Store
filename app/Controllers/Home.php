@@ -85,6 +85,7 @@ class Home extends BaseController
         $data['categoryModel'] = $categoryModel;
         $data['product'] = $product;
         $data['productImages'] = $productImages;
+        $data['category_id'] = $product['category_id'];
 
         return view('pages/landing_pages/product-detail', $data);
     }
@@ -196,7 +197,6 @@ class Home extends BaseController
                 $insert_order = $order_model->insert($order_data);
             }
 
-
             // Retrieve cart items from session or initialize as an empty array if not set
             $cartItems = [];
             // Set the updated empty cart items in the session
@@ -224,14 +224,22 @@ class Home extends BaseController
         $data = [];
         if (!empty($_COOKIE['cart_cookie'])) {
             $cart_cookie = $_COOKIE['cart_cookie'];
-            $cart_detail = json_decode($cart_cookie);
+            $cart_detail = json_decode($cart_cookie, true); // Decode as an associative array
             $product_model = new ProductModel();
             foreach ($cart_detail as $key => $val) {
-                $data['product_detail'][$key] = $product_model->where('id', $val->id)->first();
+                $product = $product_model->where('id', $val['id'])->first();
+                if ($product) {
+                    // Add colors and other details from cookie
+                    $product['colors'] = $val['colors'];
+                    $product['sizes'] = $val['sizes'];
+                    $product['quantity'] = $val['quantity'];
+                    $data['product_detail'][] = $product;
+                }
             }
         }
         return view('pages/landing_pages/checkout', $data);
     }
+
     public function delete_item()
     {
         $input = $this->request->getJSON(true); // Get JSON data

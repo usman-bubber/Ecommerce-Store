@@ -63,7 +63,7 @@ p {
   background: linear-gradient(145deg, #48a9fe, #1f78d1);
   color: white;
   padding: 10px 15px;
-  width: 100%;
+  /* width: 100%; */
   font-weight: bold;
   transition: all 0.3s ease-in-out;
 }

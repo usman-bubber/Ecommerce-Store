@@ -21,6 +21,6 @@ class DashboardController extends BaseController
         $session = \Config\Services::session();
         $session->destroy();
         $session->setFlashdata('success', 'You have successfully logged out.');
-        return redirect()->to(base_url('login'));
+        return redirect()->to(base_url('/'));
     }
 }
